@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Referrals | Health Centre</title><link rel="stylesheet" href="styles.css"></head><body>
+<div class="app-shell"><aside class="sidebar"><div class="brand"><div class="logo">HC</div><div><b>Health Centre</b><small>Care workspace</small></div></div><div class="nav-title">MENU</div><a class="nav" href="index.html">▦ <span>Dashboard</span></a><a class="nav" href="entry.html">▤ <span>Enter a visit</span></a><a class="nav active" href="referrals.html">↗ <span>Referrals</span></a><a class="nav" href="index.html#patients">♙ <span>Patient history</span></a><a class="nav" href="index.html#medicines">✚ <span>Medicines & stock</span></a><a class="nav" href="index.html#reports">◷ <span>Reports & trends</span></a><div class="sidebar-foot"><span class="green-dot"></span> Referral preview</div></aside>
+
+<main class="main"><header class="topbar"><div class="crumb"><a href="index.html">Health Centre</a> / Referrals</div><div class="profile"><div class="avatar">D</div><div><b>Doctor / staff</b><small>Entry preview</small></div></div></header>
+<div class="content"><section class="welcome"><div><div class="eyebrow">EXTERNAL HOSPITALS</div><h1>Student referrals</h1><p>Record students referred to hospitals outside the college.</p></div></section>
+<section class="card entry-card"><form id="referralForm">
+<div class="entry-section-head"><div><span class="step">1</span><div><h2>Student and departure</h2><p>Fields marked * are required.</p></div></div></div>
+<div class="entry-grid">
+<label>Student name *<input name="studentName" required placeholder="Full name"></label>
+<label>Registration number *<input name="registration" required placeholder="e.g. 24MIS1047" maxlength="20"></label>
+<label>Date of going *<input name="date" type="date" required></label>
+<label>Time of going *<input name="time" type="time" required></label>
+<label class="wide">Hospital name *<input name="hospital" required placeholder="Hospital name"></label></div>
+<div class="entry-section-head second"><div><span class="step">2</span><div><h2>Transport details</h2><p>Ambulance and driver contact information.</p></div></div></div>
+<div class="entry-grid"><label>Ambulance name / number<input name="ambulance" placeholder="Ambulance identifier"></label><label>Driver name<input name="driver" placeholder="Driver's name"></label><label>Driver phone number<input name="phone" type="tel" placeholder="Contact number"></label></div>
+<div class="entry-section-head second"><div><span class="step">3</span><div><h2>Reason for referral</h2></div></div></div>
+<div class="entry-grid"><label class="wide">Purpose of visit *<textarea name="purpose" required rows="3" placeholder="Reason for referral"></textarea></label></div>
+<div class="save-row"><p>Preview only. Entries are held on this page until refreshed. Do not enter real patient information.</p><button type="submit" class="button primary">Add referral</button></div>
+</form></section>
+<section class="card referral-list"><div class="card-head"><div><h2>Referral records</h2><p>Entries added in this preview session</p></div></div><div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>REGISTRATION</th><th>DATE / TIME</th><th>HOSPITAL</th><th>AMBULANCE</th><th>DRIVER</th><th>PHONE</th><th>PURPOSE</th></tr></thead><tbody id="referralRows"></tbody></table></div><p id="emptyReferrals" class="footnote">No referrals added yet.</p></section>
+<footer><b>Health Centre Management</b><span>Referral preview</span></footer></div></main></div><script src="referrals.js"></script></body></html>
