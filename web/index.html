@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Health Centre | Admin</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="login" class="login-wrap">
+    <section class="login-card">
+      <div class="brand-mark">HC</div><p class="eyebrow">HEALTH CENTRE MANAGEMENT</p>
+      <h1>Welcome back</h1><p class="muted">Sign in to view today’s centre activity.</p>
+      <form id="login-form"><label>Admin username<input autocomplete="username" required placeholder="Enter username"></label><label>Password<input type="password" autocomplete="current-password" required placeholder="Enter password"></label><button class="primary" type="submit">Sign in <span>→</span></button></form>
+      <p class="login-note">Admin access only · Your records stay within the centre</p>
+    </section>
+  </main>
+  <div id="app" class="shell hidden">
+    <aside class="sidebar"><div class="side-brand"><div class="brand-mark small">HC</div><div><b>Health Centre</b><small>Management system</small></div></div><div class="nav-label">WORKSPACE</div><a class="nav active" href="#dashboard">▦ <span>Dashboard</span></a><a class="nav" href="#patients">♙ <span>Patients</span></a><a class="nav" href="#visits">▤ <span>Visit records</span></a><a class="nav" href="#medicines">✚ <span>Medicines</span></a><a class="nav" href="#reports">◷ <span>Reports & trends</span></a><div class="side-bottom"><div class="secure">◉ <span>Admin session</span></div><button id="logout" class="logout">Sign out</button></div></aside>
+    <main class="main"><header class="topbar"><div class="crumb">Health Centre <span>/</span> Dashboard</div><div class="admin-pill"><div class="avatar">A</div><div><b>Administrator</b><small>Admin account</small></div></div></header>
+      <section class="content"><div class="welcome"><div><p class="eyebrow">CENTRE OVERVIEW</p><h1>Good morning, Admin</h1><p class="muted">Here’s the health centre at a glance.</p></div><div class="date-pill" id="today"></div></div>
+      <div class="section-head"><div><h2>Today’s activity</h2><p class="muted">A quick view of consultations and operations</p></div><button class="outline" id="refresh">↻ &nbsp;Refresh</button></div>
+      <div class="stats"><article class="stat"><div class="stat-top"><span>Total visits</span><span class="stat-icon blue">♙</span></div><strong>—</strong><small>Today</small></article><article class="stat"><div class="stat-top"><span>New patients</span><span class="stat-icon green">＋</span></div><strong>—</strong><small>Today</small></article><article class="stat"><div class="stat-top"><span>Review visits</span><span class="stat-icon purple">↺</span></div><strong>—</strong><small>Today</small></article><article class="stat"><div class="stat-top"><span>Medicines dispensed</span><span class="stat-icon orange">✚</span></div><strong>—</strong><small>Items recorded today</small></article></div>
+      <div class="grid"><section class="panel"><div class="panel-head"><div><h2>Health alerts</h2><p class="muted">Patterns that may need staff attention</p></div><span class="tag neutral">No live data</span></div><div class="empty"><div class="empty-icon">⌁</div><b>Alerts will appear here</b><p>Once visits are entered, unusual increases by diagnosis or hostel can be highlighted.</p></div></section><section class="panel"><div class="panel-head"><div><h2>Patient mix</h2><p class="muted">New and review visits today</p></div><button class="text-btn">View report →</button></div><div class="empty compact"><div class="donut">—</div><p>Visit summaries will show after records are added.</p></div></section></div>
+      <div class="grid lower"><section class="panel"><div class="panel-head"><div><h2>Recent visits</h2><p class="muted">Latest activity recorded at the centre</p></div><button class="text-btn">View all →</button></div><div class="table-empty">No visits have been entered yet.</div></section><section class="panel"><div class="panel-head"><div><h2>Medicine stock</h2><p class="muted">Items needing attention</p></div><button class="text-btn">Manage →</button></div><div class="empty compact"><div class="empty-icon green-bg">✚</div><p>Stock balances will appear after medicine inventory is set up.</p></div></section></div>
+      <footer>Health Centre Management <span>Dashboard preview · Connect a secure database to begin using real records</span></footer></section>
+    </main>
+  </div><script src="app.js"></script>
+</body></html>
