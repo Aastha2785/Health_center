@@ -1,11 +1,10 @@
-const toast = document.querySelector('#toast');
- document.querySelector('#today').textContent = new Intl.DateTimeFormat(undefined, { weekday:'short',day:'numeric',month:'short',year:'numeric' }).format(new Date());
-function showToast(text) { toast.textContent=text; toast.classList.remove('hidden'); setTimeout(()=>toast.classList.add('hidden'),3200); }
-document.querySelector('#lookup').addEventListener('click', () => {
- const id=document.querySelector('#patientId').value.trim().toUpperCase();
- const out=document.querySelector('#historyResult');
- if (!id) { out.textContent='Enter a registration number to look up the patient’s visit history.'; return; }
- if (!/^[A-Z0-9-]{5,20}$/.test(id)) { out.textContent='Check the registration number format. Example: 24MIS1047'; return; }
- out.innerHTML=`<b>${id}</b> · Visit history window: last 6 months minimum <div class="footnote">No saved records in this dashboard preview. Once connected, visits for this registration number will appear here.</div>`;
-});
+const toast=document.querySelector('#toast');
+document.querySelector('#today').textContent=new Intl.DateTimeFormat(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'}).format(new Date());
+function showToast(text){toast.textContent=text;toast.classList.remove('hidden');setTimeout(()=>toast.classList.add('hidden'),3200)}
+const today=new Date();const dateValue=today.toISOString().slice(0,10);const monthValue=dateValue.slice(0,7);const dayInput=document.querySelector('#entryDay');const monthInput=document.querySelector('#entryMonth');dayInput.value=dateValue;monthInput.value=monthValue;
+const dailyRows=[['09:10','24MIS••••','Stomach pain','Doctor 1','Hostel A'],['09:24','23CSE••••','Headache','Doctor 1','—'],['09:38','22ECE••••','Fever','Doctor 2','Hostel B']];
+const monthlyRows=[['02','09:10','24MIS••••','Stomach pain','Doctor 1','Hostel A'],['04','09:24','23CSE••••','Headache','Doctor 1','—'],['07','09:38','22ECE••••','Fever','Doctor 2','Hostel B'],['12','10:05','21EEE••••','Common cold','Doctor 2','Hostel C'],['18','11:20','24CIV••••','Sprain','Doctor 1','—'],['23','12:15','23BIO••••','Vomiting','Doctor 2','Hostel A']];
+let period='day';function renderEntries(){const day=period==='day';document.querySelector('#dayFilter').classList.toggle('hidden',!day);document.querySelector('#monthFilter').classList.toggle('hidden',day);document.querySelector('#dateHeading').classList.remove('hidden');document.querySelector('#entriesSummary').textContent=day?`All entries for ${dayInput.value||'the selected day'} · example rows`:`All entries for ${monthInput.value||'the selected month'} · example rows`;const rows=day?dailyRows:monthlyRows;document.querySelector('#entriesBody').innerHTML=rows.map(r=>day?`<tr><td>${dayInput.value||dateValue}</td><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`:`<tr><td>${monthInput.value||monthValue}-${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join('')}
+document.querySelectorAll('.period-button').forEach(b=>b.addEventListener('click',()=>{period=b.dataset.period;document.querySelectorAll('.period-button').forEach(x=>x.classList.toggle('active',x===b));renderEntries()}));dayInput.addEventListener('change',renderEntries);monthInput.addEventListener('change',renderEntries);renderEntries();
+document.querySelector('#lookup').addEventListener('click',()=>{const id=document.querySelector('#patientId').value.trim().toUpperCase();const out=document.querySelector('#historyResult');if(!id){out.textContent='Enter a registration number to look up the patient’s visit history.';return}if(!/^[A-Z0-9-]{5,20}$/.test(id)){out.textContent='Check the ID format. Example: 24MIS1047';return}out.innerHTML=`<b>${id}</b> · Visit history window: last 6 months minimum <div class="footnote">No saved records in this preview. Matching visits will appear here after database setup.</div>`});
 document.querySelector('#logout').addEventListener('click',()=>showToast('Preview sign out. Server-side authentication will be added before real use.'));
